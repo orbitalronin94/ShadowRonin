@@ -65,7 +65,15 @@ func _box(parent: Node3D, size: Vector3, pos: Vector3, material: Material, rot :
 
 func _build_arena() -> void:
     var floor_mat := _mat(Color(0.055, 0.035, 0.075), 0.3)
-    _box(self, Vector3(34, 0.8, 34), Vector3(0, -0.55, 0), floor_mat)
+    var floor_body := StaticBody3D.new()
+    floor_body.position.y = -0.55
+    add_child(floor_body)
+    var floor_collision := CollisionShape3D.new()
+    var floor_shape := BoxShape3D.new()
+    floor_shape.size = Vector3(34, 0.8, 34)
+    floor_collision.shape = floor_shape
+    floor_body.add_child(floor_collision)
+    _box(floor_body, Vector3(34, 0.8, 34), Vector3.ZERO, floor_mat)
     var ring_mat := _mat(Color(0.75, 0.015, 0.35), 0.35, true)
     for i in range(24):
         var angle := TAU * float(i) / 24.0
