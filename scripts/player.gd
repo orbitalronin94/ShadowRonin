@@ -14,7 +14,7 @@ var parry_time := 0.0
 var attack_cooldown := 0.0
 var invulnerable := false
 var facing := Vector3(0, 0, -1)
-var boss: Node3D
+var boss: FallenBishop
 var visual: Node3D
 var blade: MeshInstance3D
 
