@@ -2,8 +2,8 @@ extends Node3D
 
 const PLAYER_SCRIPT = preload("res://scripts/player.gd")
 const BOSS_SCRIPT = preload("res://scripts/boss.gd")
-var player: CharacterBody3D
-var boss: CharacterBody3D
+var player: RoninPlayer
+var boss: FallenBishop
 var camera: Camera3D
 var hud: CanvasLayer
 var boss_bar: ProgressBar
@@ -28,7 +28,9 @@ func _setup_input() -> void:
     _bind("attack", KEY_J)
     _bind("dodge", KEY_K)
     _bind("parry", KEY_L)
-    _bind("attack", MOUSE_BUTTON_LEFT)
+    var mouse_attack := InputEventMouseButton.new()
+    mouse_attack.button_index = MOUSE_BUTTON_LEFT
+    InputMap.action_add_event("attack", mouse_attack)
 
 func _bind(action: String, keycode: int) -> void:
     if not InputMap.has_action(action):
@@ -113,12 +115,10 @@ func _build_arena() -> void:
         add_child(light)
 
 func _spawn_combatants() -> void:
-    player = CharacterBody3D.new()
-    player.set_script(PLAYER_SCRIPT)
+    player = PLAYER_SCRIPT.new()
     player.position = Vector3(0, 0.2, 7)
     add_child(player)
-    boss = CharacterBody3D.new()
-    boss.set_script(BOSS_SCRIPT)
+    boss = BOSS_SCRIPT.new()
     boss.position = Vector3(0, 0.2, -4)
     add_child(boss)
     player.boss = boss
