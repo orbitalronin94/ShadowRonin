@@ -20,6 +20,13 @@ var alive := true
 
 func _ready() -> void:
     add_to_group("boss")
+    var collision := CollisionShape3D.new()
+    var capsule_shape := CapsuleShape3D.new()
+    capsule_shape.radius = 0.85
+    capsule_shape.height = 3.8
+    collision.shape = capsule_shape
+    collision.position.y = 1.9
+    add_child(collision)
     _build_visual()
 
 func _build_visual() -> void:
