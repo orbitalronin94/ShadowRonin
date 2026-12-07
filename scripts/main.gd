@@ -255,6 +255,12 @@ func _finish(message: String, color: Color) -> void:
     label.add_theme_color_override("font_color", color)
     panel.add_child(label)
 
+func _process(delta: float) -> void:
+    if is_instance_valid(player) and is_instance_valid(camera):
+        var desired := player.global_position + Vector3(0, 9.5, 17.0)
+        camera.global_position = camera.global_position.lerp(desired, minf(1.0, delta * 3.5))
+        camera.look_at(player.global_position + Vector3(0, 1.1, -2.0), Vector3.UP)
+
 func _unhandled_input(event: InputEvent) -> void:
     if ended and event is InputEventKey and event.pressed and event.keycode == KEY_R:
         get_tree().reload_current_scene()
