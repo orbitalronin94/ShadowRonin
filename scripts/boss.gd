@@ -7,7 +7,7 @@ signal attack_telegraph(kind: String)
 
 var max_health := 420.0
 var health := 420.0
-var player: Node3D
+var player: RoninPlayer
 var phase := 1
 var timer := 2.0
 var attack_kind := 0
