@@ -20,6 +20,13 @@ var blade: MeshInstance3D
 
 func _ready() -> void:
     health = max_health
+    var collision := CollisionShape3D.new()
+    var capsule_shape := CapsuleShape3D.new()
+    capsule_shape.radius = 0.42
+    capsule_shape.height = 1.8
+    collision.shape = capsule_shape
+    collision.position.y = 0.95
+    add_child(collision)
     _build_visual()
 
 func _build_visual() -> void:
